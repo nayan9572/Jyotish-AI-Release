@@ -56,7 +56,50 @@ sha256sum Jyotish-AI.apk
 
 ---
 
-## 🤖 AI Providers & Adaptive Token Controls (Internet Required)
+## ⭐ Recommended: Google Gemini API Setup (Best First Choice)
+
+**Google Gemini is the recommended provider for most users** because it is the easiest to set up, works well for Hindi + English Jyotish answers, and offers a generous free tier for normal personal use.
+
+### Step-by-step procedure
+
+1. **Get a Gemini API key**
+   - Open [Google AI Studio](https://aistudio.google.com/app/apikey) in your browser.
+   - Sign in with your Google account.
+   - Tap **Create API key** and copy the key (it starts with `AIza...`).
+   - Keep the key private — never share it or commit it to GitHub.
+
+2. **Open the AI settings in Jyotish AI**
+   - Open the app, then go to the **Setup** tab.
+   - You can also tap the `+` button in the chat composer and choose **AI Provider & Model**.
+
+3. **Select Google Gemini**
+   - In the provider list, choose the **Google Gemini** preset.
+
+4. **Paste the API key**
+   - Paste the copied key into the **API Key** field.
+   - The key is stored securely on your device using Android Keystore AES-256-GCM.
+
+5. **Choose a model**
+   - Tap model search / auto-discover, or enter a model ID manually.
+   - Recommended: a current Flash model such as `gemini-2.5-flash` for fast answers, or a Pro model such as `gemini-2.5-pro` for deeper reasoning (use the exact model IDs shown by the app's model list).
+
+6. **Connect & Test**
+   - Tap **Connect & Test** and wait for the success message.
+   - If it fails, re-check the API key, Internet connection, and Gemini API quota/billing in Google AI Studio.
+
+7. **Tune response style (optional)**
+   - **Depth Sensitivity** — how deeply the app expands astrological reasoning.
+   - **Adaptation Speed** — how quickly it adapts to your preferred detail level.
+   - **Response Detail Preference** — `Compact`, `Normal`, or `Deep`.
+
+8. **Start chatting**
+   - Return to the chat and ask your question. AI chat needs Internet; all core Kundli, Panchang, Dasha, and report features still work fully offline.
+
+> **Tip:** If your key is restricted in Google AI Studio, make sure the **Generative Language API** is allowed for that key.
+
+---
+
+## 🤖 Other AI Providers & Adaptive Token Controls (Internet Required)
 
 Conversational analysis and multi-turn Q&A require an API key and Internet connection.
 
