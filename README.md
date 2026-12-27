@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nayan9572/jyotish-ai-release/raw/main/Jyotish-AI.apk">
+  <a href="https://github.com/nayan9572/Jyotish-AI-Release/raw/main/Jyotish-AI.apk">
     <img alt="Download APK" src="https://img.shields.io/badge/⬇%20Download-Jyotish--AI.apk-2ea44f?style=for-the-badge">
   </a>
 </p>
@@ -17,7 +17,7 @@
 
 - **Package ID:** `com.jyotishai.app`
 - **Version:** `1.4.0-reasoning-orchestration` (versionCode 5)
-- **APK File:** [`Jyotish-AI.apk`](https://github.com/nayan9572/jyotish-ai-release/raw/main/Jyotish-AI.apk) (68,090,094 bytes)
+- **APK File:** [`Jyotish-AI.apk`](https://github.com/nayan9572/Jyotish-AI-Release/raw/main/Jyotish-AI.apk) (68,090,094 bytes)
 - **APK SHA-256:** `E116A86C9D88955946524A88C0763649B028C5929D0440FAAF8BE3933219C766`
 - **Signing:** APK Signature Scheme v2 + v3 (in-place update compatible)
 - **Runtime:** 33 stripped ARM64 native modules (0 `.py` / `.pyc` files)
@@ -52,7 +52,7 @@ If you find a bug, please open an issue with:
 - Steps to reproduce the problem
 - Screenshot or error message (if possible)
 
-Report here: **[GitHub Issues](https://github.com/nayan9572/jyotish-ai-release/issues)** — your feedback helps improve the app.
+Report here: **[GitHub Issues](https://github.com/nayan9572/Jyotish-AI-Release/issues)** — your feedback helps improve the app.
 
 ---
 
