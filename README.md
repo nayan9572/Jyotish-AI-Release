@@ -124,11 +124,14 @@ Conversational analysis and multi-turn Q&A require an API key and Internet conne
 
 ---
 
-## 🆕 What's New in This Build
+## ✨ What Makes This APK Special (Astrology Engine)
 
-- **Unified ChatComposer** — single parent composer with attachment previews (horizontally scrollable on 360dp screens), multiline input, inline Mic voice-to-text, anchored `+` popover (**Camera**, **Photos**, **PDF / TXT / JSON**, **Date & Time**, **Birth Natal**, **AI Provider & Model**, **Quick Actions**), and Send/Stop controls.
-- **Date-Change Stale-State Fixes** — clears cached 24h Sky timeline on `state_sync`, `final`, and `api/birth_chart` commits; auto-refreshes active 24h Sky view; resets Setup dirty state after committed saves; invalidates Web Insights cache on time/date/position/natal changes.
-- **Optimistic UI, CLS Stability & Transitions** — immediate feedback with rollback on error, stabilized scroll anchoring, and reduced-motion-aware page transitions.
+- **Strict Chart Separation** — calculates `Current Chart`, verified `Natal Chart`, and `Transit-on-Natal` separately, so the birth chart is never overwritten by live transits.
+- **Classical Strength Calculations** — 6-component BPHS **Shadbala**, **Bhava Bala**, planetary dignities, Parashari aspects, planetary relationships, Neechabhanga, and classical Yogas computed on-device.
+- **Dasha-Linked Property Reasoning** — Vimshottari **Mahadasha / Antardasha / Pratyantardasha** timelines connected to houses, lords, occupants, and property-level activation.
+- **Accurate Sidereal Sky & Panchang** — bundled JPL DE421 ephemeris, Lagna with exact degree/nakshatra/lord, 24-hour sky transitions, Tithi, Nakshatra, Yoga, Karana, Rahu Kaal, Brahma Muhurta, and Abhijit Muhurta.
+- **Hindi + English Jyotish Guidance** — bilingual property explanations, North Indian Kundli chart, and exportable Jyotish Pothi PDF reports.
+- **AI Chat Grounded in Real Calculations** — optional Gemini/other AI chat works on top of the app's own verified chart data, not generic guesses.
 
 ---
 
