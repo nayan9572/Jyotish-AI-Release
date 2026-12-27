@@ -43,6 +43,19 @@ sha256sum Jyotish-AI.apk
 
 ---
 
+## 🧪 Beta Version — Feedback Needed
+
+This is an early **beta / trial build** and is still in active development. Some features may be unstable or incomplete, especially **AI chat planning with newer or lightweight models** (planning may not work correctly).
+
+If you find a bug, please open an issue with:
+- Device model and Android version
+- Steps to reproduce the problem
+- Screenshot or error message (if possible)
+
+Report here: **[GitHub Issues](https://github.com/nayan9572/jyotish-ai-release/issues)** — your feedback helps improve the app.
+
+---
+
 ## 🔭 What Works Fully Offline (On-Device)
 
 | Feature | Details |
