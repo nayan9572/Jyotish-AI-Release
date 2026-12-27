@@ -3,7 +3,8 @@
 <p align="center">
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Android%208.0%2B-3ddc84?logo=android&logoColor=white">
   <img alt="Architecture" src="https://img.shields.io/badge/Architecture-arm64--v8a-0078d4">
-  <img alt="Version" src="https://img.shields.io/badge/Version-1.4.0--reasoning--orchestration-blue">
+  <img alt="Version" src="https://img.shields.io/badge/Version-1.4.1-blue">
+  <img alt="16KB Page Size" src="https://img.shields.io/badge/16KB%20Page%20Size-124%2F124%20Aligned-success">
   <img alt="Offline" src="https://img.shields.io/badge/Core%20Engine-100%25%20Offline-success">
 </p>
 
@@ -16,19 +17,32 @@
 **Jyotish AI** is a standalone Android application for Vedic astrology (Jyotish) with a fully offline calculation engine, on-device JPL DE421 ephemeris, and optional AI-powered chat analysis.
 
 - **Package ID:** `com.jyotishai.app`
-- **Version:** `1.4.0-reasoning-orchestration` (versionCode 5)
-- **APK File:** [`Jyotish-AI.apk`](https://github.com/nayan9572/Jyotish-AI-Release/raw/main/Jyotish-AI.apk) (68,090,094 bytes)
-- **APK SHA-256:** `E116A86C9D88955946524A88C0763649B028C5929D0440FAAF8BE3933219C766`
-- **Signing:** APK Signature Scheme v2 + v3 (in-place update compatible)
-- **Runtime:** 33 stripped ARM64 native modules (0 `.py` / `.pyc` files)
-- **Vault:** Embedded AES-256-GCM Owner Source Vault (`JYVLT001`, locked)
+- **Version:** `1.4.1` (`versionCode` 6)
+- **APK File:** [`Jyotish-AI.apk`](https://github.com/nayan9572/Jyotish-AI-Release/raw/main/Jyotish-AI.apk) (69,941,486 bytes)
+- **APK SHA-256:** `638E0DC16C5B4405C6F4673CFD268C79BC38C9CB9BD0CCDC1389501B39A0D16B`
+- **Signing:** APK Signature Scheme v2 + v3 (same release key as previous release — in-place upgrade compatible)
+- **16 KB Page Size:** 124/124 ARM64 `.so` libraries aligned (`PT_LOAD p_align >= 0x4000`, Android 15/16 ready)
+- **Runtime:** 33 stripped ARM64 native modules (0 exposed `.py` / `.pyc` files)
+- **Vault:** Embedded AES-256-GCM Owner Source Vault (`JYVLT001`, Argon2id, locked)
+
+---
+
+## 🛠️ What's Fixed in v1.4.1 (Reliability Release)
+
+1. **Startup Crash Fixed (CRITICAL):** Eliminated the `NullPointerException` in `JyotishComposerUi.emitSingleLineText` that crashed the previous `v1.4.0` build immediately on launch.
+2. **16 KB Page-Size Compatibility (Android 15/16):** Recompiled the 3 Chaquopy proxy libraries (`libcrypto_chaquopy.so`, `libssl_chaquopy.so`, `libsqlite3_chaquopy.so`) with NDK r27 at 16 KB page alignment; **124/124** ARM64 `.so` files (23 top-level + 101 nested) now verify `PT_LOAD >= 0x4000`.
+3. **Compose Popover Recomposition Safety:** Passed non-null scroll state and `PopupProperties` into the `+` menu popover so mid-stream/timer recompositions cannot trigger null crashes.
+4. **Cold-Boot Credential Hydration Race Fixed:** Removed the dead hardcoded fallback port and moved saved-provider hydration onto a dedicated daemon thread that waits for the local engine's dynamic port, retries on resume if needed, and returns structured `BACKEND_STARTING` responses instead of silent failures.
+5. **Android 11–15 Package Visibility (`<queries>`):** Declared `IMAGE_CAPTURE`, `RecognitionService`, and `RECOGNIZE_SPEECH` intents in the manifest and replaced false-negative `resolveActivity()` gating with safe `ActivityNotFoundException` and `ACTION_OPEN_DOCUMENT` fallbacks.
+6. **Keystore Self-Healing & Dialog Lifecycle Guards:** Added automatic one-time Android Keystore recovery on invalidated master keys (`u1.I` + Settings dialog) and `isActivityAlive` / application-context `Toast` guards across async UI callbacks.
+7. **Unified Chat Composer & Date-Change Sync:** Single-parent `ChatComposer` with integrated attachment strip, auto-grow input, live voice-to-text controls, compact `+` popover, and stale-state fixes across chart date changes.
 
 ---
 
 ## 📥 Installation (Offline)
 
-1. Tap the **Download APK** button above, or download `Jyotish-AI.apk` from this repository.
-2. Open `Jyotish-AI.apk` on your device.
+1. Tap the **Download APK** button above, or download `Jyotish-AI.apk` from this repository (or the [`v1.4.1` Release](https://github.com/nayan9572/Jyotish-AI-Release/releases/tag/v1.4.1)).
+2. Open `Jyotish-AI.apk` on your Android device.
 3. If Android asks for permission, allow **"Install unknown apps"** for your file manager or browser.
 4. Tap **Install**, then open **Jyotish AI** from your app drawer.
 
@@ -38,21 +52,20 @@ No account, owner password, or Internet connection is required to install or use
 
 ```bash
 sha256sum Jyotish-AI.apk
-# E116A86C9D88955946524A88C0763649B028C5929D0440FAAF8BE3933219C766 (case-insensitive)
+# 638E0DC16C5B4405C6F4673CFD268C79BC38C9CB9BD0CCDC1389501B39A0D16B (case-insensitive)
 ```
 
 ---
 
-## 🧪 Beta Version — Feedback Needed
+## 📱 Device Compatibility Matrix
 
-This is an early **beta / trial build** and is still in active development. Some features may be unstable or incomplete, especially **AI chat planning with newer or lightweight models** (planning may not work correctly).
-
-If you find a bug, please open an issue with:
-- Device model and Android version
-- Steps to reproduce the problem
-- Screenshot or error message (if possible)
-
-Report here: **[GitHub Issues](https://github.com/nayan9572/Jyotish-AI-Release/issues)** — your feedback helps improve the app.
+| Requirement | Value |
+| --- | --- |
+| Architecture | ARM64 (`arm64-v8a`) |
+| Android Version | Android 8.0 Oreo (API 26) through Android 15 (API 35) |
+| Memory Page Size | 4 KB and 16 KB kernels (124/124 native libraries aligned to `0x4000`) |
+| Upgrade Path | Installs directly over `v1.4.0` preserving saved charts, chats, and Keystore API keys |
+| Permissions | Camera, Microphone, and file picker access requested only when used |
 
 ---
 
@@ -93,8 +106,7 @@ Report here: **[GitHub Issues](https://github.com/nayan9572/Jyotish-AI-Release/i
    - The key is stored securely on your device using Android Keystore AES-256-GCM.
 
 5. **Choose a model**
-   - Tap model search / auto-discover, or enter a model ID manually.
-   - Recommended: a current Flash model such as `gemini-2.5-flash` for fast answers, or a Pro model such as `gemini-2.5-pro` for deeper reasoning (use the exact model IDs shown by the app's model list).
+   - Tap model search / auto-discover, or enter a model ID manually (for example `gemini-2.5-flash` or `gemini-2.5-pro`).
 
 6. **Connect & Test**
    - Tap **Connect & Test** and wait for the success message.
@@ -113,8 +125,6 @@ Report here: **[GitHub Issues](https://github.com/nayan9572/Jyotish-AI-Release/i
 ---
 
 ## 🤖 Other AI Providers & Adaptive Token Controls (Internet Required)
-
-Conversational analysis and multi-turn Q&A require an API key and Internet connection.
 
 1. Open the **Setup** tab (or tap **AI Provider & Model** in the `+` menu).
 2. Choose from **15+ provider presets**, including Google Gemini, OpenAI, Anthropic Claude, NVIDIA NIM, OpenRouter, Groq, DeepSeek, Mistral, Together, Fireworks, xAI Grok, Perplexity, Cohere, CLoD, and **Custom** OpenAI/Anthropic/Gemini-compatible endpoints (`https://host/v1`).
@@ -135,19 +145,21 @@ Conversational analysis and multi-turn Q&A require an API key and Internet conne
 
 ---
 
-## 📱 System Requirements
+## ✅ Automated Release Verification
 
-| Requirement | Value |
-| --- | --- |
-| Architecture | ARM64 (`arm64-v8a`) |
-| Operating System | Android 8.0 Oreo (API 26) or newer (targets Android 15) |
-| Updates | Install directly over the previous release to preserve saved charts, chats, and Keystore API keys |
-| Permissions | Camera, Microphone, and storage access are requested only when needed for attachments, voice input, or PDF export |
+Every push and release runs the automated **APK Reliability Gate** (`.github/workflows/apk-reliability-gate.yml` / `scripts/verify_published_apk.py`), verifying v2/v3 signatures and pinned release certificate, `zipalign`, manifest SDK/version/`<queries>` contracts, 124/124 16 KB ELF alignment, native-only `app.imy`, locked `JYVLT001` vault entropy, DEX crash-safety contracts, and README SHA-256/byte-size consistency.
 
 ---
+
+## 🐛 Feedback & Issue Reporting
+
+If you hit a bug on your device, open an issue at **[GitHub Issues](https://github.com/nayan9572/Jyotish-AI-Release/issues)** with:
+- Device model and Android version
+- Steps to reproduce
+- Screenshot or crash log (if available)
 
 ## ⚠️ Notes
 
 - Core Jyotish calculations, charts, Panchang, Dasha, and local chat storage work **without Internet**.
 - AI chat features require your own provider API key and an Internet connection.
-- The embedded `owner_source.vault` is a locked AES-256-GCM archive and is not readable without the owner key.
+- The embedded `owner_source.vault` is a locked Argon2id + AES-256-GCM archive and is not readable without the owner password.
