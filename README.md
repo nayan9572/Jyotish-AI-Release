@@ -18,8 +18,8 @@
 
 - **Package ID:** `com.jyotishai.app`
 - **Version:** `1.4.1` (`versionCode` 6)
-- **APK File:** [`Jyotish-AI.apk`](https://github.com/nayan9572/Jyotish-AI-Release/raw/main/Jyotish-AI.apk) (69,941,486 bytes)
-- **APK SHA-256:** `638E0DC16C5B4405C6F4673CFD268C79BC38C9CB9BD0CCDC1389501B39A0D16B`
+- **APK File:** [`Jyotish-AI.apk`](https://github.com/nayan9572/Jyotish-AI-Release/raw/main/Jyotish-AI.apk) (68,311,278 bytes)
+- **APK SHA-256:** `8B1179DC2BFBA35741AA0CE99B898C6752E4398EBE7AD973840A86470036A909`
 - **Signing:** APK Signature Scheme v2 + v3 (same release key as previous release — in-place upgrade compatible)
 - **16 KB Page Size:** 124/124 ARM64 `.so` libraries aligned (`PT_LOAD p_align >= 0x4000`, Android 15/16 ready)
 - **Runtime:** 33 stripped ARM64 native modules (0 exposed `.py` / `.pyc` files)
@@ -36,6 +36,8 @@
 5. **Android 11–15 Package Visibility (`<queries>`):** Declared `IMAGE_CAPTURE`, `RecognitionService`, and `RECOGNIZE_SPEECH` intents in the manifest and replaced false-negative `resolveActivity()` gating with safe `ActivityNotFoundException` and `ACTION_OPEN_DOCUMENT` fallbacks.
 6. **Keystore Self-Healing & Dialog Lifecycle Guards:** Added automatic one-time Android Keystore recovery on invalidated master keys (`u1.I` + Settings dialog) and `isActivityAlive` / application-context `Toast` guards across async UI callbacks.
 7. **Unified Chat Composer & Date-Change Sync:** Single-parent `ChatComposer` with integrated attachment strip, auto-grow input, live voice-to-text controls, compact `+` popover, and stale-state fixes across chart date changes.
+8. **Provider-Agnostic Model Integration:** 16 provider presets (adding Cloudflare Workers AI), OpenRouter `/key` auth verification, optional Free-Only Guard, live `Clear Key` purge, and Anthropic `ValidatedJsonActionProtocol` parity.
+9. **Reasoning, Tool Contract & Suggestion Reliability:** Hardened `<think>`/`<reasoning>`/`<thought>` and `reasoning_details[]` JSON extraction with truncated-JSON recovery, aligned the 18-type `AstroDataRepository` contract with legacy alias canonicalization in both planner and tool execution, suppressed redundant same-profile birth-time correction comparisons, ranked core chart datasets first in fallback suggestions, and raised adaptive structured token budgets for planning and suggestion discovery.
 
 ---
 
@@ -52,7 +54,7 @@ No account, owner password, or Internet connection is required to install or use
 
 ```bash
 sha256sum Jyotish-AI.apk
-# 638E0DC16C5B4405C6F4673CFD268C79BC38C9CB9BD0CCDC1389501B39A0D16B (case-insensitive)
+# 8B1179DC2BFBA35741AA0CE99B898C6752E4398EBE7AD973840A86470036A909 (case-insensitive)
 ```
 
 ---
@@ -127,7 +129,7 @@ sha256sum Jyotish-AI.apk
 ## 🤖 Other AI Providers & Adaptive Token Controls (Internet Required)
 
 1. Open the **Setup** tab (or tap **AI Provider & Model** in the `+` menu).
-2. Choose from **15+ provider presets**, including Google Gemini, OpenAI, Anthropic Claude, NVIDIA NIM, OpenRouter, Groq, DeepSeek, Mistral, Together, Fireworks, xAI Grok, Perplexity, Cohere, CLoD, and **Custom** OpenAI/Anthropic/Gemini-compatible endpoints (`https://host/v1`).
+2. Choose from **16 provider presets**, including Google Gemini, OpenAI, Anthropic Claude, Cloudflare Workers AI, NVIDIA NIM, OpenRouter, Groq, DeepSeek, Mistral, Together, Fireworks, xAI Grok, Perplexity, Cohere, CLoD, and **Custom** OpenAI/Anthropic/Gemini-compatible endpoints (`https://host/v1`).
 3. Optionally expand **Paste Configuration / Auto Detect** to paste JSON, JS/Python SDK snippets, `.env`, or `curl` commands (parsed locally with pure regex — never executed or logged).
 4. Search providers/models, auto-discover `/models` or enter a custom Model ID, paste your API key (stored in Android Keystore AES-256-GCM), and tap **Connect & Test**.
 5. Tune **Adaptive Settings** (`Depth Sensitivity`, `Adaptation Speed`, `Response Detail Preference`: `Compact` / `Normal` / `Deep`) and view live diagnostics.
